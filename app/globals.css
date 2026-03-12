@@ -7,8 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-dm-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -127,3 +127,108 @@
     @apply font-sans;
   }
 }
+
+/* ── Financial table styles ── */
+.financial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.financial-table th {
+  background-color: oklch(0.205 0 0);
+  color: oklch(0.985 0 0);
+  padding: 0.5rem 0.75rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.financial-table th:first-child { text-align: left; }
+.financial-table td {
+  padding: 0.375rem 0.75rem;
+  text-align: right;
+  border-bottom: 1px solid oklch(0.93 0 0);
+  white-space: nowrap;
+}
+.financial-table td:first-child { text-align: left; }
+.financial-table tr:hover td { background-color: oklch(0.98 0 0); }
+.financial-table tr.row-subtotal td {
+  font-weight: 600;
+  border-top: 1px solid oklch(0.8 0 0);
+  background-color: oklch(0.97 0 0);
+}
+.financial-table tr.row-total td {
+  font-weight: 700;
+  background-color: oklch(0.95 0 0);
+  border-top: 2px solid oklch(0.7 0 0);
+}
+.financial-table tr.row-positive td { color: oklch(0.5 0.15 145); }
+.financial-table tr.row-negative td { color: oklch(0.55 0.22 27); }
+
+/* ── Monthly input grid ── */
+.monthly-grid { width: 100%; border-collapse: collapse; }
+.monthly-grid th {
+  background-color: oklch(0.205 0 0);
+  color: oklch(0.985 0 0);
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid oklch(0.3 0 0);
+}
+.monthly-grid th.col-label { text-align: left; min-width: 180px; }
+.monthly-grid td {
+  border: 1px solid oklch(0.93 0 0);
+  padding: 0;
+}
+.monthly-grid td.col-label {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  background-color: oklch(0.99 0 0);
+}
+.monthly-grid td.col-total {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: right;
+  background-color: oklch(0.96 0 0);
+}
+.monthly-grid td input {
+  width: 100%;
+  padding: 0.25rem 0.375rem;
+  font-size: 0.8125rem;
+  text-align: right;
+  border: none;
+  outline: none;
+  background: transparent;
+  min-width: 65px;
+}
+.monthly-grid td input:focus { background-color: oklch(0.96 0 0); }
+.monthly-grid tr:hover td { background-color: oklch(0.985 0 0); }
+
+/* ── Sidebar navigation ── */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: oklch(0.45 0 0);
+  transition: all 0.15s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.sidebar-link:hover { background-color: oklch(0.95 0 0); color: oklch(0.145 0 0); }
+.sidebar-link.active { background-color: oklch(0.205 0 0); color: oklch(0.985 0 0); font-weight: 500; }
+.sidebar-section-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: oklch(0.6 0 0);
+  padding: 0.75rem 0.625rem 0.25rem;
+}
+
+/* ── Number colors ── */
+.num-pos { color: oklch(0.5 0.15 145); }
+.num-neg { color: oklch(0.55 0.22 27); }
